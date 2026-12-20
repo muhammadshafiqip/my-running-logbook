@@ -73,7 +73,7 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
   <input type="hidden" id="editId">
   <div class="formgrid">
    <div class="field"><label for="date">Date</label><input id="date" type="date" required></div>
-   <div class="field"><label for="type">Run type</label><select id="type"><option>Easy Run</option><option>Long Run</option><option>Tempo</option><option>Interval</option><option>Recovery</option><option>Race</option><option>Other</option></select></div>
+   <div class="field"><label for="type">Run type</label><select id="type"><option>Easy Run</option><option>Speed Run</option><option>Long Run</option><option>Tempo</option><option>Interval</option><option>Recovery</option><option>Race</option><option>Other</option></select></div>
    <div class="field"><label for="distance">Distance (km)</label><input id="distance" type="number" min="0" step="0.01" placeholder="e.g. 6.50" required></div>
    <div class="field"><label for="duration">Duration</label><input id="duration" type="text" placeholder="e.g. 40:15"></div>
    <div class="field"><label for="pace">Average pace (min/km)</label><input id="pace" type="text" placeholder="e.g. 6:12"></div>
@@ -100,7 +100,13 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
  <p class="note">Simpan backup di tempat selamat. Data browser boleh hilang jika website data dipadam atau browser ditukar.</p>
 </section>
 
-<section id="stats" class="page">
+<section id="plan" class="page">
+ <div class="section-title"><h2>Half Marathon Plan</h2><span class="pill">17 WEEKS</span></div>
+ <div class="card" style="margin-bottom:12px"><div class="metric-label">Race goal</div><div class="metric">Sub 2:10</div><div class="note">Target pace: 6:10/km · Half Marathon: 21.1 km</div></div>
+ <div id="planList"></div>
+ <p class="note">Jadual ini diambil daripada tab “Jadual HM” dalam fail Excel HM Training.xlsx. Tekan Record untuk masukkan sesi sebagai larian sebenar; butiran latihan ialah sasaran, bukan rekod automatik.</p>
+</section>
+\n<section id="stats" class="page">
  <div class="section-title"><h2>Statistics</h2><span class="muted">All time</span></div>
  <div class="grid">
   <div class="card"><div class="metric-label">Longest run</div><div class="metric" id="longest">—</div></div>
@@ -115,7 +121,7 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
  <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Home</button>
  <button data-page="add" onclick="resetForm();showPage('add')"><span>＋</span>Add run</button>
  <button data-page="history" onclick="showPage('history')"><span>▤</span>History</button>
- <button data-page="stats" onclick="showPage('stats')"><span>◒</span>Stats</button>
+ <button data-page="plan" onclick="showPage('plan')"><span>▦</span>Plan</button><button data-page="stats" onclick="showPage('stats')"><span>◒</span>Stats</button>
 </nav>
 <script>
 const KEY='my-running-logbook-v1';
@@ -125,8 +131,37 @@ function save(){localStorage.setItem(KEY,JSON.stringify(runs));render();}
 function paceSeconds(p){if(!p)return null;let m=String(p).trim().match(/^(\d{1,2}):([0-5]\d)$/);return m?Number(m[1])*60+Number(m[2]):null}
 function fmtPace(s){if(!Number.isFinite(s))return '—';return `${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}/km`}
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='history')renderHistory();if(p==='stats')renderStats();if(p==='dashboard')render()}
-function resetForm(){ $('runForm').reset();$('editId').value='';$('formTitle').textContent='Record a run';$('date').value=new Date().toISOString().slice(0,10);}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='history')renderHistory();if(p==='stats')renderStats();if(p==='plan')renderPlan();if(p==='dashboard')render()}
+
+const trainingPlan = [
+["W1","4–10 Jan 2027","VO₂max 4×4","±7 km: 2 km warm-up + 4×4 min ikut zon COROS (3 min jog recovery) + cooldown hingga cukup 7 km.","6 km easy","11 km easy","24 km","Mula pada 24 km. Kekalkan effort terkawal, bukan all-out."],
+["W2","11–17 Jan 2027","Threshold short","±7 km: 2 km warm-up + 6×3 min threshold (90 saat jog) + cooldown hingga cukup 7 km.","6 km easy","12 km easy","25 km","Threshold kuat-terkawal; ikut zon COROS."],
+["W3","18–24 Jan 2027","Threshold ringan","±6 km: 2 km warm-up + 3×5 min threshold terkawal (2 min jog) + cooldown hingga cukup 6 km.","6 km easy","12 km: 9 km easy + 3 km steady","24 km","Steady bukan HM pace. Long run pertama dengan penamat sedikit laju."],
+["W4","25–31 Jan 2027","VO₂max dikurangkan","±6 km: 2 km warm-up + 3×3 min VO₂max (2–3 min jog) + cooldown hingga cukup 6 km.","5 km easy","11 km easy","22 km","Cutback untuk serap latihan."],
+["W5","1–7 Feb 2027","Threshold long","±7 km: 2 km warm-up + 2×8 min threshold (3 min jog) + cooldown hingga cukup 7 km.","6 km easy","13 km: 10 km easy + 3 km HM pace jika COROS pace terkawal","26 km","Quality long run pertama. Jika HM pace terasa berat, buat 3 km steady."],
+["W6","8–14 Feb 2027","Easy sahaja","5 km easy; tiada interval atau tempo.","5 km easy","8 km easy","18 km","Ramadan anggaran; laraskan ikut tarikh rasmi, tidur, hidrasi dan tenaga."],
+["W7","15–21 Feb 2027","Easy sahaja","5 km easy; tiada interval atau tempo.","5 km easy","9 km easy","19 km","Semua larian santai, RPE 3–4/10."],
+["W8","22–28 Feb 2027","Easy sahaja","5 km easy; tiada interval atau tempo.","5 km easy","10 km easy","20 km","Long run selepas iftar jika sempat makan/minum dan pulih secukupnya."],
+["W9","1–7 Mac 2027","Easy sahaja","4 km easy; tiada interval atau tempo.","5 km easy","8 km easy","17 km","Minggu ringan Ramadan; tarikh tertakluk pengumuman rasmi."],
+["W10","8–14 Mac 2027","Re-entry easy + strides","6 km easy; pilihan 4×15–20 saat strides relaks jika segar.","6 km easy","10 km easy","22 km","Minggu pertama selepas Ramadan: tiada workout keras."],
+["W11","15–21 Mac 2027","Threshold ringan","±6 km: 2 km warm-up + 3×5 min threshold terkawal (2 min jog) + cooldown hingga cukup 6 km.","6 km easy","12 km: 9 km easy + 3 km HM pace jika segar; jika tidak, steady","24 km","Quality long run pertama selepas Ramadan; speed session diringankan."],
+["W12","22–28 Mac 2027","VO₂max 4×4","±7 km: 2 km warm-up + 4×4 min ikut COROS (3 min jog) + cooldown hingga cukup 7 km.","6 km easy","14 km easy","27 km","Long run easy untuk absorb sesi VO₂max."],
+["W13","29 Mac–4 Apr 2027","Threshold short","±6 km: 2 km warm-up + 4×4 min threshold (2 min jog) + cooldown hingga cukup 6 km.","6 km easy","14 km: 2 km easy + 2 km HM pace + 2 km easy + 2 km HM pace + 2 km easy + 2 km HM pace + 2 km easy","26 km","Quality long run kedua dalam blok Mac. Jika HM pace tak terkawal, semua segmen jadi easy."],
+["W14","5–11 Apr 2027","VO₂max 4×4","±7 km: 2 km warm-up + 4×4 min ikut COROS (3 min jog) + cooldown hingga cukup 7 km.","6 km easy","16 km easy","29 km","Long run easy selepas minggu sebelumnya ada HM pace."],
+["W15","12–18 Apr 2027","Threshold ringan","±6 km: 2 km warm-up + 3×4 min threshold terkawal (2 min jog) + cooldown hingga cukup 6 km.","6 km easy","18 km easy long run","30 km","Peak long run. Kekalkan easy sepenuhnya; jangan tambah HM pace. Buat hanya jika recovery dan mileage menyokong."],
+["W16","19–25 Apr 2027","Threshold ringan / sharpening","±5 km: 2 km warm-up + 2×5 min threshold terkawal (2 min jog) + cooldown hingga cukup 5 km.","5 km easy","10 km: 3 km easy + 2 km HM pace + 1 km easy + 2 km HM pace + 2 km easy","20 km","Taper. Jika kaki belum pulih daripada 18 km, jadikan long run ini 8–10 km easy."],
+["W17","26 Apr–2 Mei 2027","Race week","Isnin: 4 km easy + pilihan 4×15 saat strides relaks. Rabu: 3 km easy. Jumaat rehat.","Termasuk di sebelah kiri","Sabtu 1 Mei: HALF MARATHON 21.1 km","28.1 km termasuk race","Perlumbaan menggantikan long run. Jumlah termasuk race, bukan mileage latihan biasa."]
+];
+function renderPlan(){
+ $('planList').innerHTML=trainingPlan.map(w=>`<div class="card wide"><div class="section-title"><div><span class="pill">${w[0]}</span><div style="font-weight:750;margin-top:8px">${w[1]}</div></div><strong style="color:var(--lime)">${w[6]}</strong></div>
+ <div style="border-top:1px solid var(--line);padding-top:10px">
+ <div style="margin-bottom:10px"><div class="metric-label">Speed run · ${safe(w[2])}</div><div class="note" style="margin-top:5px">${safe(w[3])}</div><button class="secondary tiny" style="margin-top:8px" onclick="recordPlan('${w[0]}','Speed Run',${JSON.stringify(w[3])})">Record speed run</button></div>
+ <div style="margin-bottom:10px"><div class="metric-label">Easy run</div><div style="margin-top:5px">${safe(w[4])}</div><button class="secondary tiny" style="margin-top:8px" onclick="recordPlan('${w[0]}','Easy Run',${JSON.stringify(w[4])})">Record easy run</button></div>
+ <div><div class="metric-label">Long run</div><div style="margin-top:5px">${safe(w[5])}</div><button class="secondary tiny" style="margin-top:8px" onclick="recordPlan('${w[0]}','Long Run',${JSON.stringify(w[5])})">Record long run</button></div>
+ </div><p class="note" style="margin:12px 0 0">${safe(w[7])}</p></div>`).join('');
+}
+function recordPlan(week,type,detail){resetForm();$('type').value=type;$('notes').value=`${week} · Plan: ${detail}`;showPage('add')}
+\nfunction resetForm(){ $('runForm').reset();$('editId').value='';$('formTitle').textContent='Record a run';$('date').value=new Date().toISOString().slice(0,10);}
 $('runForm').addEventListener('submit',e=>{e.preventDefault();let id=$('editId').value||String(Date.now());let item={id,date:$('date').value,type:$('type').value,distance:Number($('distance').value),duration:$('duration').value.trim(),pace:$('pace').value.trim(),avgHr:$('avgHrInput').value,maxHr:$('maxHr').value,cadence:$('cadence').value,temperature:$('temperature').value,weather:$('weather').value,humidity:$('humidity').value,rpe:$('rpe').value,notes:$('notes').value.trim()};let i=runs.findIndex(x=>x.id===id);if(i>=0)runs[i]=item;else runs.push(item);runs.sort((a,b)=>b.date.localeCompare(a.date));save();resetForm();showPage('history');});
 function editRun(id){let r=runs.find(x=>x.id===id);if(!r)return;showPage('add');$('formTitle').textContent='Edit run';$('editId').value=r.id;for(let [k,v] of Object.entries({date:r.date,type:r.type,distance:r.distance,duration:r.duration,pace:r.pace,avgHrInput:r.avgHr,maxHr:r.maxHr,cadence:r.cadence,temperature:r.temperature,weather:r.weather,humidity:r.humidity,rpe:r.rpe,notes:r.notes}))$(k).value=v??''}
 function deleteRun(id){if(confirm('Delete this run record?')){runs=runs.filter(x=>x.id!==id);save();renderHistory()}}
