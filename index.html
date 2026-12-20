@@ -11,47 +11,27 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <title>Run Log — Personal Running Journal</title>
 <style>
-:root{color-scheme:dark;--bg:#090d12;--panel:#121922;--panel2:#18222d;--line:#263442;--muted:#91a0af;--text:#f3f6f9;--lime:#c5f36a;--blue:#72c7ff;--red:#ff8585}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:88px}
-header{padding:26px 20px 16px;background:linear-gradient(150deg,#17232d,#090d12 75%);border-bottom:1px solid var(--line)}
-.eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:29px;letter-spacing:-1px;margin:7px 0 4px}.sub{color:var(--muted);font-size:13px}
-main{max-width:760px;margin:auto;padding:18px 16px}
-.page{display:none}.page.active{display:block}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 13px}
-h2{font-size:18px;margin:0;letter-spacing:-.3px}.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}
-.metric-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.metric{font-size:25px;font-weight:750;margin-top:7px;letter-spacing:-.8px}.unit{font-size:12px;color:var(--muted);font-weight:500}
-.wide{margin-top:12px}.empty{padding:24px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:16px;line-height:1.5}
-button{border:0;border-radius:12px;padding:13px 16px;font-weight:750;font-size:14px;cursor:pointer}
-.primary{background:var(--lime);color:#10170a}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.full{width:100%;margin-top:14px}
-form{display:grid;gap:13px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label{display:block;color:var(--muted);font-size:12px;font-weight:650;margin:0 0 6px}
-input,select,textarea{width:100%;background:#0c1219;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--lime)}textarea{min-height:82px;resize:vertical}
-.field.fullwidth{grid-column:1/-1}.hint{font-size:11px;color:var(--muted);margin-top:4px}
-.runrow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:15px;margin-bottom:9px}
-.runrow strong{display:block;font-size:15px}.runrow small{display:block;color:var(--muted);margin-top:5px;line-height:1.45}
+:root{color-scheme:dark;--bg:#090d12;--panel:#121922;--panel2:#18232e;--line:#263442;--muted:#91a0af;--text:#f3f6f9;--lime:#c5f36a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:0 0 calc(88px + env(safe-area-inset-bottom))}
+header{padding:25px 20px 17px;background:linear-gradient(150deg,#17232d,#090d12 78%);border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1{font-size:29px;letter-spacing:-1px;margin:7px 0 4px}.sub,.muted{color:var(--muted)}.sub{font-size:13px}
+main{max-width:760px;margin:auto;padding:17px 15px}.page{display:none}.page.active{display:block}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 2px 13px}h2{font-size:18px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.metric-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.metric{font-size:24px;font-weight:800;margin-top:7px;letter-spacing:-.6px}.unit{font-size:11px;color:var(--muted);font-weight:500}.wide{margin-top:12px}.note{font-size:12px;color:var(--muted);line-height:1.5}
+button{border:0;border-radius:12px;padding:12px 15px;font-weight:750;font-size:13px;cursor:pointer;touch-action:manipulation}.primary{background:var(--lime);color:#10170a}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.full{width:100%;margin-top:12px}.tiny{padding:8px 10px;font-size:11px}
 .pill{display:inline-block;background:#253322;color:var(--lime);border-radius:20px;padding:5px 8px;font-size:10px;font-weight:800;white-space:nowrap}
-.actions{display:flex;gap:7px;margin-top:8px}.tiny{padding:7px 9px;font-size:11px}
-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:rgba(12,18,25,.96);border-top:1px solid var(--line);padding:9px 6px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}
-nav button{background:transparent;color:var(--muted);padding:8px 10px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px}
-nav button.active{color:var(--lime)}nav span{font-size:19px;line-height:1}
-.note{font-size:12px;color:var(--muted);line-height:1.5}
-hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+form{display:grid;gap:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:12px;font-weight:650;margin:0 0 6px}input,select,textarea{width:100%;background:#0c1219;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit;min-height:43px}textarea{min-height:82px;resize:vertical}.field.fullwidth{grid-column:1/-1}
+.runrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:9px}.runrow strong{display:block}.runrow small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}.actions{display:flex;gap:7px;margin-top:8px}
+nav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;background:#0c1219;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+nav button{background:transparent;color:var(--muted);padding:7px 4px;font-size:10px;display:flex;flex:1;flex-direction:column;align-items:center;gap:4px;min-width:0;min-height:48px}nav button.active{color:var(--lime)}nav .ico{font-size:19px;line-height:1}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}.empty{padding:24px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:15px;line-height:1.5}
 @media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header>
- <div class="eyebrow">Personal running journal</div>
- <h1>RUN LOG<span style="color:var(--lime)">.</span></h1>
- <div class="sub">Rekod setiap larian. Pantau perjalanan kau.</div>
-</header>
+<header><div class="eyebrow">Personal running journal</div><h1>RUN LOG<span style="color:var(--lime)">.</span></h1><div class="sub">Rekod setiap larian. Pantau perjalanan kau.</div></header>
 <main>
-<section id="dashboard" class="page active">
+<section id="home" class="page active">
  <div class="section-title"><h2>Overview</h2><span class="muted" id="today"></span></div>
  <div class="grid">
   <div class="card"><div class="metric-label">Total runs</div><div class="metric" id="totalRuns">0</div></div>
@@ -59,12 +39,9 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
   <div class="card"><div class="metric-label">Average pace</div><div class="metric" id="avgPace">—</div></div>
   <div class="card"><div class="metric-label">Average HR</div><div class="metric" id="avgHr">— <span class="unit">bpm</span></div></div>
  </div>
- <div class="card wide">
-  <div class="section-title"><h2>Latest run</h2><span class="pill">RECENT</span></div>
-  <div id="latest" class="muted note">Belum ada rekod. Tambah larian pertama kau.</div>
- </div>
- <button class="primary full" onclick="showPage('add')">＋ &nbsp; Record a run</button>
- <p class="note" style="margin:16px 3px 0">Data disimpan dalam browser pada peranti ini. Export backup secara berkala dari tab History.</p>
+ <div class="card wide"><div class="section-title"><h2>Latest run</h2><span class="pill">RECENT</span></div><div id="latest" class="note">Belum ada rekod. Tambah larian pertama kau.</div></div>
+ <button class="primary full" type="button" data-action="new-run">＋ &nbsp; Record a run</button>
+ <p class="note" style="margin:15px 3px">Rekod disimpan pada browser/peranti ini. Buat backup berkala melalui History.</p>
 </section>
 
 <section id="add" class="page">
@@ -74,39 +51,38 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
   <div class="formgrid">
    <div class="field"><label for="date">Date</label><input id="date" type="date" required></div>
    <div class="field"><label for="type">Run type</label><select id="type"><option>Easy Run</option><option>Speed Run</option><option>Long Run</option><option>Tempo</option><option>Interval</option><option>Recovery</option><option>Race</option><option>Other</option></select></div>
-   <div class="field"><label for="distance">Distance (km)</label><input id="distance" type="number" min="0" step="0.01" placeholder="e.g. 6.50" required></div>
-   <div class="field"><label for="duration">Duration</label><input id="duration" type="text" placeholder="e.g. 40:15"></div>
-   <div class="field"><label for="pace">Average pace (min/km)</label><input id="pace" type="text" placeholder="e.g. 6:12"></div>
-   <div class="field"><label for="avgHrInput">Average HR (bpm)</label><input id="avgHrInput" type="number" min="0" placeholder="e.g. 148"></div>
-   <div class="field"><label for="maxHr">Max HR (bpm)</label><input id="maxHr" type="number" min="0" placeholder="e.g. 165"></div>
-   <div class="field"><label for="cadence">Avg cadence (spm)</label><input id="cadence" type="number" min="0" placeholder="e.g. 172"></div>
-   <div class="field"><label for="temperature">Temperature (°C)</label><input id="temperature" type="number" step="0.1" placeholder="e.g. 29"></div>
+   <div class="field"><label for="distance">Distance (km)</label><input id="distance" type="number" min="0.01" step="0.01" placeholder="6.50" required></div>
+   <div class="field"><label for="duration">Duration</label><input id="duration" type="text" placeholder="40:15"></div>
+   <div class="field"><label for="pace">Average pace (min/km)</label><input id="pace" type="text" placeholder="6:12"></div>
+   <div class="field"><label for="avgHrInput">Average HR (bpm)</label><input id="avgHrInput" type="number" min="0" placeholder="148"></div>
+   <div class="field"><label for="maxHr">Max HR (bpm)</label><input id="maxHr" type="number" min="0" placeholder="165"></div>
+   <div class="field"><label for="cadence">Avg cadence (spm)</label><input id="cadence" type="number" min="0" placeholder="172"></div>
+   <div class="field"><label for="temperature">Temperature (°C)</label><input id="temperature" type="number" step="0.1" placeholder="29"></div>
    <div class="field"><label for="weather">Weather</label><select id="weather"><option value="">Select weather</option><option>Sunny</option><option>Cloudy</option><option>Overcast</option><option>Rainy</option><option>Windy</option><option>Humid</option><option>Other</option></select></div>
-   <div class="field"><label for="humidity">Humidity (%)</label><input id="humidity" type="number" min="0" max="100" placeholder="e.g. 78"></div>
-   <div class="field"><label for="rpe">Effort / RPE (1–10)</label><input id="rpe" type="number" min="1" max="10" placeholder="e.g. 5"></div>
+   <div class="field"><label for="humidity">Humidity (%)</label><input id="humidity" type="number" min="0" max="100" placeholder="78"></div>
+   <div class="field"><label for="rpe">Effort / RPE (1–10)</label><input id="rpe" type="number" min="1" max="10" placeholder="5"></div>
    <div class="field fullwidth"><label for="notes">Notes</label><textarea id="notes" placeholder="How did the run feel? Route, shoes, anything worth noting..."></textarea></div>
   </div>
-  <button class="primary full" type="submit">Save run</button>
-  <button class="secondary full" type="button" onclick="resetForm();showPage('dashboard')">Cancel</button>
+  <button class="primary full" type="submit">Save run</button><button class="secondary full" type="button" data-action="cancel-form">Cancel</button>
  </form>
 </section>
 
 <section id="history" class="page">
- <div class="section-title"><h2>Run history</h2><button class="secondary tiny" onclick="exportData()">Export CSV</button></div>
- <div id="runList"></div>
- <hr>
- <button class="secondary full" onclick="exportBackup()">Export backup (JSON)</button>
- <label class="secondary full" style="text-align:center;display:block;cursor:pointer">Import backup (JSON)<input type="file" accept=".json,application/json" onchange="importBackup(event)" style="display:none"></label>
- <p class="note">Simpan backup di tempat selamat. Data browser boleh hilang jika website data dipadam atau browser ditukar.</p>
+ <div class="section-title"><h2>Run history</h2><button class="secondary tiny" type="button" data-action="export-csv">Export CSV</button></div>
+ <div id="runList"></div><hr>
+ <button class="secondary full" type="button" data-action="export-json">Export backup (JSON)</button>
+ <label class="secondary full" style="text-align:center;display:block;cursor:pointer">Import backup (JSON)<input id="importFile" type="file" accept=".json,application/json" style="display:none"></label>
+ <p class="note">Backup penting: data browser boleh hilang jika website data dipadam atau browser ditukar.</p>
 </section>
 
 <section id="plan" class="page">
  <div class="section-title"><h2>Half Marathon Plan</h2><span class="pill">17 WEEKS</span></div>
- <div class="card" style="margin-bottom:12px"><div class="metric-label">Race goal</div><div class="metric">Sub 2:10</div><div class="note">Target pace: 6:10/km · Half Marathon: 21.1 km</div></div>
+ <div class="card"><div class="metric-label">Race goal</div><div class="metric">Sub 2:10</div><div class="note">Target pace: 6:10/km · Half Marathon: 21.1 km</div></div>
  <div id="planList"></div>
- <p class="note">Jadual ini diambil daripada tab “Jadual HM” dalam fail Excel HM Training.xlsx. Tekan Record untuk masukkan sesi sebagai larian sebenar; butiran latihan ialah sasaran, bukan rekod automatik.</p>
+ <p class="note">Jadual ini dipindahkan daripada sheet “Jadual HM” dalam HM Training.xlsx. Tekan Record session untuk buka borang rekod; sesi tidak ditanda selesai secara automatik.</p>
 </section>
-\n<section id="stats" class="page">
+
+<section id="stats" class="page">
  <div class="section-title"><h2>Statistics</h2><span class="muted">All time</span></div>
  <div class="grid">
   <div class="card"><div class="metric-label">Longest run</div><div class="metric" id="longest">—</div></div>
@@ -117,85 +93,105 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
  <div class="card wide"><h2 style="margin-bottom:12px">Recent weekly distance</h2><div id="weekly" class="note">Belum ada data.</div></div>
 </section>
 </main>
-<nav>
- <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Home</button>
- <button data-page="add" onclick="resetForm();showPage('add')"><span>＋</span>Add run</button>
- <button data-page="history" onclick="showPage('history')"><span>▤</span>History</button>
- <button data-page="plan" onclick="showPage('plan')"><span>▦</span>Plan</button><button data-page="stats" onclick="showPage('stats')"><span>◒</span>Stats</button>
+<nav aria-label="Main navigation">
+ <button type="button" class="active" data-page="home"><span class="ico">⌂</span>Home</button>
+ <button type="button" data-page="add"><span class="ico">＋</span>Add run</button>
+ <button type="button" data-page="history"><span class="ico">▤</span>History</button>
+ <button type="button" data-page="plan"><span class="ico">▦</span>Plan</button>
+ <button type="button" data-page="stats"><span class="ico">◒</span>Stats</button>
 </nav>
 <script>
+'use strict';
 const KEY='my-running-logbook-v1';
-let runs=JSON.parse(localStorage.getItem(KEY)||'[]');
+const PLAN=[{"week": "W1", "date": "4–10 Jan 2027", "speed": "VO₂max 4×4", "details": "±7 km: 2 km warm-up + 4×4 min ikut zon COROS (3 min jog recovery) + cooldown hingga cukup 7 km.", "easy": "6 km easy", "long": "11 km easy", "total": "24 km", "note": "Mula pada 24 km. Kekalkan effort terkawal, bukan all-out."}, {"week": "W2", "date": "11–17 Jan 2027", "speed": "Threshold short", "details": "±7 km: 2 km warm-up + 6×3 min threshold (90 saat jog) + cooldown hingga cukup 7 km.", "easy": "6 km easy", "long": "12 km easy", "total": "25 km", "note": "Threshold kuat-terkawal; ikut zon COROS."}, {"week": "W3", "date": "18–24 Jan 2027", "speed": "Threshold ringan", "details": "±6 km: 2 km warm-up + 3×5 min threshold terkawal (2 min jog) + cooldown hingga cukup 6 km.", "easy": "6 km easy", "long": "12 km: 9 km easy + 3 km steady", "total": "24 km", "note": "Steady bukan HM pace. Long run pertama dengan penamat sedikit laju."}, {"week": "W4", "date": "25–31 Jan 2027", "speed": "VO₂max dikurangkan", "details": "±6 km: 2 km warm-up + 3×3 min VO₂max (2–3 min jog) + cooldown hingga cukup 6 km.", "easy": "5 km easy", "long": "11 km easy", "total": "22 km", "note": "Cutback untuk serap latihan."}, {"week": "W5", "date": "1–7 Feb 2027", "speed": "Threshold long", "details": "±7 km: 2 km warm-up + 2×8 min threshold (3 min jog) + cooldown hingga cukup 7 km.", "easy": "6 km easy", "long": "13 km: 10 km easy + 3 km HM pace jika COROS pace terkawal", "total": "26 km", "note": "Quality long run pertama. Jika HM pace terasa berat, buat 3 km steady."}, {"week": "W6", "date": "8–14 Feb 2027", "speed": "Easy sahaja", "details": "5 km easy; tiada interval atau tempo.", "easy": "5 km easy", "long": "8 km easy", "total": "18 km", "note": "Ramadan anggaran; laraskan ikut tarikh rasmi, tidur, hidrasi dan tenaga."}, {"week": "W7", "date": "15–21 Feb 2027", "speed": "Easy sahaja", "details": "5 km easy; tiada interval atau tempo.", "easy": "5 km easy", "long": "9 km easy", "total": "19 km", "note": "Semua larian santai, RPE 3–4/10."}, {"week": "W8", "date": "22–28 Feb 2027", "speed": "Easy sahaja", "details": "5 km easy; tiada interval atau tempo.", "easy": "5 km easy", "long": "10 km easy", "total": "20 km", "note": "Long run selepas iftar jika sempat makan/minum dan pulih secukupnya."}, {"week": "W9", "date": "1–7 Mac 2027", "speed": "Easy sahaja", "details": "4 km easy; tiada interval atau tempo.", "easy": "5 km easy", "long": "8 km easy", "total": "17 km", "note": "Minggu ringan Ramadan; tarikh tertakluk pengumuman rasmi."}, {"week": "W10", "date": "8–14 Mac 2027", "speed": "Re-entry easy + strides", "details": "6 km easy; pilihan 4×15–20 saat strides relaks jika segar.", "easy": "6 km easy", "long": "10 km easy", "total": "22 km", "note": "Minggu pertama selepas Ramadan: tiada workout keras."}, {"week": "W11", "date": "15–21 Mac 2027", "speed": "Threshold ringan", "details": "±6 km: 2 km warm-up + 3×5 min threshold terkawal (2 min jog) + cooldown hingga cukup 6 km.", "easy": "6 km easy", "long": "12 km: 9 km easy + 3 km HM pace jika segar; jika tidak, steady", "total": "24 km", "note": "Quality long run pertama selepas Ramadan; speed session diringankan."}, {"week": "W12", "date": "22–28 Mac 2027", "speed": "VO₂max 4×4", "details": "±7 km: 2 km warm-up + 4×4 min ikut COROS (3 min jog) + cooldown hingga cukup 7 km.", "easy": "6 km easy", "long": "14 km easy", "total": "27 km", "note": "Long run easy untuk absorb sesi VO₂max."}, {"week": "W13", "date": "29 Mac–4 Apr 2027", "speed": "Threshold short", "details": "±6 km: 2 km warm-up + 4×4 min threshold (2 min jog) + cooldown hingga cukup 6 km.", "easy": "6 km easy", "long": "14 km: 2 km easy + 2 km HM pace + 2 km easy + 2 km HM pace + 2 km easy + 2 km HM pace + 2 km easy", "total": "26 km", "note": "Quality long run kedua dalam blok Mac. Jika HM pace tak terkawal, semua segmen jadi easy."}, {"week": "W14", "date": "5–11 Apr 2027", "speed": "VO₂max 4×4", "details": "±7 km: 2 km warm-up + 4×4 min ikut COROS (3 min jog) + cooldown hingga cukup 7 km.", "easy": "6 km easy", "long": "16 km easy", "total": "29 km", "note": "Long run easy selepas minggu sebelumnya ada HM pace."}, {"week": "W15", "date": "12–18 Apr 2027", "speed": "Threshold ringan", "details": "±6 km: 2 km warm-up + 3×4 min threshold terkawal (2 min jog) + cooldown hingga cukup 6 km.", "easy": "6 km easy", "long": "18 km easy long run", "total": "30 km", "note": "Peak long run. Kekalkan easy sepenuhnya; jangan tambah HM pace. Buat hanya jika recovery dan mileage menyokong."}, {"week": "W16", "date": "19–25 Apr 2027", "speed": "Threshold ringan / sharpening", "details": "±5 km: 2 km warm-up + 2×5 min threshold terkawal (2 min jog) + cooldown hingga cukup 5 km.", "easy": "5 km easy", "long": "10 km: 3 km easy + 2 km HM pace + 1 km easy + 2 km HM pace + 2 km easy", "total": "20 km", "note": "Taper. Jika kaki belum pulih daripada 18 km, jadikan long run ini 8–10 km easy."}, {"week": "W17", "date": "26 Apr–2 Mei 2027", "speed": "Race week", "details": "Isnin: 4 km easy + pilihan 4×15 saat strides relaks. Rabu: 3 km easy. Jumaat rehat.", "easy": "Termasuk di sebelah kiri", "long": "Sabtu 1 Mei: HALF MARATHON 21.1 km", "total": "28.1 km termasuk race", "note": "Perlumbaan menggantikan long run. Jumlah termasuk race, bukan mileage latihan biasa."}];
 const $=id=>document.getElementById(id);
-function save(){localStorage.setItem(KEY,JSON.stringify(runs));render();}
-function paceSeconds(p){if(!p)return null;let m=String(p).trim().match(/^(\d{1,2}):([0-5]\d)$/);return m?Number(m[1])*60+Number(m[2]):null}
-function fmtPace(s){if(!Number.isFinite(s))return '—';return `${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}/km`}
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='history')renderHistory();if(p==='stats')renderStats();if(p==='plan')renderPlan();if(p==='plan')renderPlan();if(p==='dashboard')render()}
+let runs=[];
+try { const saved=localStorage.getItem(KEY); runs=saved?JSON.parse(saved):[]; if(!Array.isArray(runs))runs=[]; }
+catch(err){ console.error('Could not read saved runs',err); runs=[]; }
 
-const trainingPlan = [
-["W1","4–10 Jan 2027","VO₂max 4×4","±7 km: 2 km warm-up + 4×4 min ikut zon COROS (3 min jog recovery) + cooldown hingga cukup 7 km.","6 km easy","11 km easy","24 km","Mula pada 24 km. Kekalkan effort terkawal, bukan all-out."],
-["W2","11–17 Jan 2027","Threshold short","±7 km: 2 km warm-up + 6×3 min threshold (90 saat jog) + cooldown hingga cukup 7 km.","6 km easy","12 km easy","25 km","Threshold kuat-terkawal; ikut zon COROS."],
-["W3","18–24 Jan 2027","Threshold ringan","±6 km: 2 km warm-up + 3×5 min threshold terkawal (2 min jog) + cooldown hingga cukup 6 km.","6 km easy","12 km: 9 km easy + 3 km steady","24 km","Steady bukan HM pace. Long run pertama dengan penamat sedikit laju."],
-["W4","25–31 Jan 2027","VO₂max dikurangkan","±6 km: 2 km warm-up + 3×3 min VO₂max (2–3 min jog) + cooldown hingga cukup 6 km.","5 km easy","11 km easy","22 km","Cutback untuk serap latihan."],
-["W5","1–7 Feb 2027","Threshold long","±7 km: 2 km warm-up + 2×8 min threshold (3 min jog) + cooldown hingga cukup 7 km.","6 km easy","13 km: 10 km easy + 3 km HM pace jika COROS pace terkawal","26 km","Quality long run pertama. Jika HM pace terasa berat, buat 3 km steady."],
-["W6","8–14 Feb 2027","Easy sahaja","5 km easy; tiada interval atau tempo.","5 km easy","8 km easy","18 km","Ramadan anggaran; laraskan ikut tarikh rasmi, tidur, hidrasi dan tenaga."],
-["W7","15–21 Feb 2027","Easy sahaja","5 km easy; tiada interval atau tempo.","5 km easy","9 km easy","19 km","Semua larian santai, RPE 3–4/10."],
-["W8","22–28 Feb 2027","Easy sahaja","5 km easy; tiada interval atau tempo.","5 km easy","10 km easy","20 km","Long run selepas iftar jika sempat makan/minum dan pulih secukupnya."],
-["W9","1–7 Mac 2027","Easy sahaja","4 km easy; tiada interval atau tempo.","5 km easy","8 km easy","17 km","Minggu ringan Ramadan; tarikh tertakluk pengumuman rasmi."],
-["W10","8–14 Mac 2027","Re-entry easy + strides","6 km easy; pilihan 4×15–20 saat strides relaks jika segar.","6 km easy","10 km easy","22 km","Minggu pertama selepas Ramadan: tiada workout keras."],
-["W11","15–21 Mac 2027","Threshold ringan","±6 km: 2 km warm-up + 3×5 min threshold terkawal (2 min jog) + cooldown hingga cukup 6 km.","6 km easy","12 km: 9 km easy + 3 km HM pace jika segar; jika tidak, steady","24 km","Quality long run pertama selepas Ramadan; speed session diringankan."],
-["W12","22–28 Mac 2027","VO₂max 4×4","±7 km: 2 km warm-up + 4×4 min ikut COROS (3 min jog) + cooldown hingga cukup 7 km.","6 km easy","14 km easy","27 km","Long run easy untuk absorb sesi VO₂max."],
-["W13","29 Mac–4 Apr 2027","Threshold short","±6 km: 2 km warm-up + 4×4 min threshold (2 min jog) + cooldown hingga cukup 6 km.","6 km easy","14 km: 2 km easy + 2 km HM pace + 2 km easy + 2 km HM pace + 2 km easy + 2 km HM pace + 2 km easy","26 km","Quality long run kedua dalam blok Mac. Jika HM pace tak terkawal, semua segmen jadi easy."],
-["W14","5–11 Apr 2027","VO₂max 4×4","±7 km: 2 km warm-up + 4×4 min ikut COROS (3 min jog) + cooldown hingga cukup 7 km.","6 km easy","16 km easy","29 km","Long run easy selepas minggu sebelumnya ada HM pace."],
-["W15","12–18 Apr 2027","Threshold ringan","±6 km: 2 km warm-up + 3×4 min threshold terkawal (2 min jog) + cooldown hingga cukup 6 km.","6 km easy","18 km easy long run","30 km","Peak long run. Kekalkan easy sepenuhnya; jangan tambah HM pace. Buat hanya jika recovery dan mileage menyokong."],
-["W16","19–25 Apr 2027","Threshold ringan / sharpening","±5 km: 2 km warm-up + 2×5 min threshold terkawal (2 min jog) + cooldown hingga cukup 5 km.","5 km easy","10 km: 3 km easy + 2 km HM pace + 1 km easy + 2 km HM pace + 2 km easy","20 km","Taper. Jika kaki belum pulih daripada 18 km, jadikan long run ini 8–10 km easy."],
-["W17","26 Apr–2 Mei 2027","Race week","Isnin: 4 km easy + pilihan 4×15 saat strides relaks. Rabu: 3 km easy. Jumaat rehat.","Termasuk di sebelah kiri","Sabtu 1 Mei: HALF MARATHON 21.1 km","28.1 km termasuk race","Perlumbaan menggantikan long run. Jumlah termasuk race, bukan mileage latihan biasa."]
-];
+function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===id));
+ document.querySelectorAll('nav [data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===id));
+ if(id==='history')renderHistory(); if(id==='plan')renderPlan(); if(id==='stats')renderStats(); if(id==='home')renderHome();
+ window.scrollTo(0,0);
+}
+function saveRuns(){try{localStorage.setItem(KEY,JSON.stringify(runs));}catch(err){alert('Tak dapat simpan data dalam browser. Sila export backup dan semak storage browser.');}renderHome();}
+function resetForm(){
+ $('runForm').reset();$('editId').value='';$('formTitle').textContent='Record a run';
+ const now=new Date();$('date').value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+}
+function paceSeconds(value){const m=String(value||'').trim().match(/^(\d{1,2}):([0-5]\d)$/);return m?Number(m[1])*60+Number(m[2]):null;}
+function formatPace(seconds){if(!Number.isFinite(seconds))return '—';const rounded=Math.round(seconds);return `${Math.floor(rounded/60)}:${String(rounded%60).padStart(2,'0')}/km`;}
+function renderHome(){
+ const total=runs.reduce((sum,r)=>sum+(Number(r.distance)||0),0);
+ $('totalRuns').textContent=runs.length;$('totalKm').innerHTML=`${total.toFixed(1)} <span class="unit">km</span>`;
+ const p=runs.map(r=>paceSeconds(r.pace)).filter(v=>v!==null);
+ $('avgPace').textContent=p.length?formatPace(p.reduce((a,b)=>a+b,0)/p.length):'—';
+ const hr=runs.map(r=>Number(r.avgHr)).filter(v=>v>0);
+ $('avgHr').innerHTML=`${hr.length?Math.round(hr.reduce((a,b)=>a+b,0)/hr.length):'—'} <span class="unit">bpm</span>`;
+ $('today').textContent=new Date().toLocaleDateString('en-MY',{day:'numeric',month:'short'});
+ const r=[...runs].sort((a,b)=>b.date.localeCompare(a.date))[0];
+ $('latest').innerHTML=r?`<strong>${safe(r.date)} · ${safe(r.type)}</strong><div style="font-size:22px;font-weight:800;margin:7px 0">${Number(r.distance).toFixed(2)} km <span class="unit">${safe(r.pace||'—')}</span></div><div class="note">Avg HR ${safe(r.avgHr||'—')} bpm · ${safe(r.weather||'Weather —')} · ${safe(r.temperature||'—')}°C · Humidity ${safe(r.humidity||'—')}%</div>`:'Belum ada rekod. Tambah larian pertama kau.';
+}
+function renderHistory(){
+ const sorted=[...runs].sort((a,b)=>b.date.localeCompare(a.date));
+ $('runList').innerHTML=sorted.length?sorted.map(r=>`<div class="runrow"><div style="min-width:0"><strong>${safe(r.date)} · ${safe(r.type)}</strong><small>${Number(r.distance||0).toFixed(2)} km · ${safe(r.pace||'—')}/km · HR ${safe(r.avgHr||'—')} bpm<br>${safe(r.weather||'Weather —')} · ${safe(r.temperature||'—')}°C · Humidity ${safe(r.humidity||'—')}%</small><div class="actions"><button class="secondary tiny" type="button" data-edit="${safe(r.id)}">Edit</button><button class="secondary tiny" type="button" data-delete="${safe(r.id)}">Delete</button></div></div><span class="pill">${safe(r.duration||'RUN')}</span></div>`).join(''):'<div class="empty">Belum ada larian direkodkan.<br>Tekan Add run untuk mula.</div>';
+}
 function renderPlan(){
- $('planList').innerHTML=trainingPlan.map(w=>`<div class="card wide"><div class="section-title"><div><span class="pill">${w[0]}</span><div style="font-weight:750;margin-top:8px">${w[1]}</div></div><strong style="color:var(--lime)">${w[6]}</strong></div>
- <div style="border-top:1px solid var(--line);padding-top:10px">
- <div style="margin-bottom:10px"><div class="metric-label">Speed run · ${safe(w[2])}</div><div class="note" style="margin-top:5px">${safe(w[3])}</div><button class="secondary tiny" style="margin-top:8px" onclick="recordPlan('${w[0]}','Speed Run',${JSON.stringify(w[3])})">Record speed run</button></div>
- <div style="margin-bottom:10px"><div class="metric-label">Easy run</div><div style="margin-top:5px">${safe(w[4])}</div><button class="secondary tiny" style="margin-top:8px" onclick="recordPlan('${w[0]}','Easy Run',${JSON.stringify(w[4])})">Record easy run</button></div>
- <div><div class="metric-label">Long run</div><div style="margin-top:5px">${safe(w[5])}</div><button class="secondary tiny" style="margin-top:8px" onclick="recordPlan('${w[0]}','Long Run',${JSON.stringify(w[5])})">Record long run</button></div>
- </div><p class="note" style="margin:12px 0 0">${safe(w[7])}</p></div>`).join('');
+ $('planList').innerHTML=PLAN.map(w=>`<article class="card wide">
+ <div class="section-title"><div><span class="pill">${safe(w.week)}</span><div style="font-weight:750;margin-top:7px">${safe(w.date)}</div></div><strong style="color:var(--lime)">${safe(w.total)}</strong></div>
+ <hr><div class="metric-label">Speed run · ${safe(w.speed)}</div><div class="note" style="margin-top:5px">${safe(w.details)}</div>
+ <button class="secondary tiny" type="button" data-record-plan="${safe(w.week)}" data-kind="Speed Run" style="margin-top:8px">Record speed run</button>
+ <div style="margin-top:13px"><div class="metric-label">Easy run</div><div style="margin-top:5px">${safe(w.easy)}</div><button class="secondary tiny" type="button" data-record-plan="${safe(w.week)}" data-kind="Easy Run" style="margin-top:8px">Record easy run</button></div>
+ <div style="margin-top:13px"><div class="metric-label">Long run</div><div style="margin-top:5px">${safe(w.long)}</div><button class="secondary tiny" type="button" data-record-plan="${safe(w.week)}" data-kind="Long Run" style="margin-top:8px">Record long run</button></div>
+ <p class="note" style="margin:12px 0 0">${safe(w.note)}</p></article>`).join('');
 }
-function recordPlan(week,type,detail){resetForm();$('type').value=type;$('notes').value=`${week} · Plan: ${detail}`;showPage('add')}
-\n
-const HM_PLAN = [{"week": "W1", "date": "4–10 Jan 2027", "speed": "VO₂max 4×4", "details": "±7 km: 2 km warm-up + 4×4 min ikut zon COROS (3 min jog recovery) + cooldown hingga cukup 7 km.", "easy": "6 km easy", "long": "11 km easy", "total": "24 km", "note": "Mula pada 24 km. Kekalkan effort terkawal, bukan all-out."}, {"week": "W2", "date": "11–17 Jan 2027", "speed": "Threshold short", "details": "±7 km: 2 km warm-up + 6×3 min threshold (90 saat jog) + cooldown hingga cukup 7 km.", "easy": "6 km easy", "long": "12 km easy", "total": "25 km", "note": "Threshold kuat-terkawal; ikut zon COROS."}, {"week": "W3", "date": "18–24 Jan 2027", "speed": "Threshold ringan", "details": "±6 km: 2 km warm-up + 3×5 min threshold terkawal (2 min jog) + cooldown hingga cukup 6 km.", "easy": "6 km easy", "long": "12 km: 9 km easy + 3 km steady", "total": "24 km", "note": "Steady bukan HM pace. Long run pertama dengan penamat sedikit laju."}, {"week": "W4", "date": "25–31 Jan 2027", "speed": "VO₂max dikurangkan", "details": "±6 km: 2 km warm-up + 3×3 min VO₂max (2–3 min jog) + cooldown hingga cukup 6 km.", "easy": "5 km easy", "long": "11 km easy", "total": "22 km", "note": "Cutback untuk serap latihan."}, {"week": "W5", "date": "1–7 Feb 2027", "speed": "Threshold long", "details": "±7 km: 2 km warm-up + 2×8 min threshold (3 min jog) + cooldown hingga cukup 7 km.", "easy": "6 km easy", "long": "13 km: 10 km easy + 3 km HM pace jika COROS pace terkawal", "total": "26 km", "note": "Quality long run pertama. Jika HM pace terasa berat, buat 3 km steady."}, {"week": "W6", "date": "8–14 Feb 2027", "speed": "Easy sahaja", "details": "5 km easy; tiada interval atau tempo.", "easy": "5 km easy", "long": "8 km easy", "total": "18 km", "note": "Ramadan anggaran; laraskan ikut tarikh rasmi, tidur, hidrasi dan tenaga."}, {"week": "W7", "date": "15–21 Feb 2027", "speed": "Easy sahaja", "details": "5 km easy; tiada interval atau tempo.", "easy": "5 km easy", "long": "9 km easy", "total": "19 km", "note": "Semua larian santai, RPE 3–4/10."}, {"week": "W8", "date": "22–28 Feb 2027", "speed": "Easy sahaja", "details": "5 km easy; tiada interval atau tempo.", "easy": "5 km easy", "long": "10 km easy", "total": "20 km", "note": "Long run selepas iftar jika sempat makan/minum dan pulih secukupnya."}, {"week": "W9", "date": "1–7 Mac 2027", "speed": "Easy sahaja", "details": "4 km easy; tiada interval atau tempo.", "easy": "5 km easy", "long": "8 km easy", "total": "17 km", "note": "Minggu ringan Ramadan; tarikh tertakluk pengumuman rasmi."}, {"week": "W10", "date": "8–14 Mac 2027", "speed": "Re-entry easy + strides", "details": "6 km easy; pilihan 4×15–20 saat strides relaks jika segar.", "easy": "6 km easy", "long": "10 km easy", "total": "22 km", "note": "Minggu pertama selepas Ramadan: tiada workout keras."}, {"week": "W11", "date": "15–21 Mac 2027", "speed": "Threshold ringan", "details": "±6 km: 2 km warm-up + 3×5 min threshold terkawal (2 min jog) + cooldown hingga cukup 6 km.", "easy": "6 km easy", "long": "12 km: 9 km easy + 3 km HM pace jika segar; jika tidak, steady", "total": "24 km", "note": "Quality long run pertama selepas Ramadan; speed session diringankan."}, {"week": "W12", "date": "22–28 Mac 2027", "speed": "VO₂max 4×4", "details": "±7 km: 2 km warm-up + 4×4 min ikut COROS (3 min jog) + cooldown hingga cukup 7 km.", "easy": "6 km easy", "long": "14 km easy", "total": "27 km", "note": "Long run easy untuk absorb sesi VO₂max."}, {"week": "W13", "date": "29 Mac–4 Apr 2027", "speed": "Threshold short", "details": "±6 km: 2 km warm-up + 4×4 min threshold (2 min jog) + cooldown hingga cukup 6 km.", "easy": "6 km easy", "long": "14 km: 2 km easy + 2 km HM pace + 2 km easy + 2 km HM pace + 2 km easy + 2 km HM pace + 2 km easy", "total": "26 km", "note": "Quality long run kedua dalam blok Mac. Jika HM pace tak terkawal, semua segmen jadi easy."}, {"week": "W14", "date": "5–11 Apr 2027", "speed": "VO₂max 4×4", "details": "±7 km: 2 km warm-up + 4×4 min ikut COROS (3 min jog) + cooldown hingga cukup 7 km.", "easy": "6 km easy", "long": "16 km easy", "total": "29 km", "note": "Long run easy selepas minggu sebelumnya ada HM pace."}, {"week": "W15", "date": "12–18 Apr 2027", "speed": "Threshold ringan", "details": "±6 km: 2 km warm-up + 3×4 min threshold terkawal (2 min jog) + cooldown hingga cukup 6 km.", "easy": "6 km easy", "long": "18 km easy long run", "total": "30 km", "note": "Peak long run. Kekalkan easy sepenuhnya; jangan tambah HM pace. Buat hanya jika recovery dan mileage menyokong."}, {"week": "W16", "date": "19–25 Apr 2027", "speed": "Threshold ringan / sharpening", "details": "±5 km: 2 km warm-up + 2×5 min threshold terkawal (2 min jog) + cooldown hingga cukup 5 km.", "easy": "5 km easy", "long": "10 km: 3 km easy + 2 km HM pace + 1 km easy + 2 km HM pace + 2 km easy", "total": "20 km", "note": "Taper. Jika kaki belum pulih daripada 18 km, jadikan long run ini 8–10 km easy."}, {"week": "W17", "date": "26 Apr–2 Mei 2027", "speed": "Race week", "details": "Isnin: 4 km easy + pilihan 4×15 saat strides relaks. Rabu: 3 km easy. Jumaat rehat.", "easy": "Termasuk di sebelah kiri", "long": "Sabtu 1 Mei: HALF MARATHON 21.1 km", "total": "28.1 km termasuk race", "note": "Perlumbaan menggantikan long run. Jumlah termasuk race, bukan mileage latihan biasa."}];
-function renderPlan(){
- $('planList').innerHTML = HM_PLAN.map(w=>`<div class="card" style="margin-bottom:10px">
-  <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><span class="pill">${safe(w.week)}</span> <span class="muted" style="font-size:12px">${safe(w.date)}</span></div><strong style="color:var(--lime)">${safe(w.total)}</strong></div>
-  <hr>
-  <div style="font-weight:750;margin-bottom:5px">${safe(w.speed)}</div>
-  <div class="note">${safe(w.details)}</div>
-  <div style="margin-top:12px;font-size:13px"><span class="muted">Easy run:</span> ${safe(w.easy)}</div>
-  <div style="margin-top:6px;font-size:13px"><span class="muted">Long run:</span> ${safe(w.long)}</div>
-  <div class="note" style="margin-top:10px">${safe(w.note)}</div>
-  <button class="secondary tiny" style="margin-top:12px" onclick="startPlanRecord('${safe(w.week)}','${safe(w.speed)}')">Record session</button>
- </div>`).join('');
+function renderStats(){
+ const d=runs.map(r=>Number(r.distance)||0);$('longest').textContent=d.length?Math.max(...d).toFixed(2)+' km':'—';
+ const p=runs.map(r=>paceSeconds(r.pace)).filter(v=>v!==null);$('bestPace').textContent=p.length?formatPace(Math.min(...p)):'—';
+ const t=runs.filter(r=>r.temperature!==''&&r.temperature!==null&&r.temperature!==undefined).map(r=>Number(r.temperature)).filter(Number.isFinite);$('avgTemp').textContent=t.length?(t.reduce((a,b)=>a+b,0)/t.length).toFixed(1)+'°C':'—';
+ const h=runs.filter(r=>r.humidity!==''&&r.humidity!==null&&r.humidity!==undefined).map(r=>Number(r.humidity)).filter(Number.isFinite);$('avgHumidity').textContent=h.length?Math.round(h.reduce((a,b)=>a+b,0)/h.length)+'%':'—';
+ const weeks={};runs.forEach(r=>{if(!r.date)return;const dt=new Date(r.date+'T12:00:00');const day=(dt.getDay()+6)%7;dt.setDate(dt.getDate()-day);const k=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');weeks[k]=(weeks[k]||0)+(Number(r.distance)||0);});
+ const keys=Object.keys(weeks).sort().slice(-6).reverse();$('weekly').innerHTML=keys.length?keys.map(k=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span>${safe(k)}</span><strong>${weeks[k].toFixed(1)} km</strong></div>`).join(''):'Belum ada data.';
 }
-function startPlanRecord(week,kind){
- resetForm();
- const k=kind.toLowerCase();
- $('type').value=k.includes('long')?'Long Run':k.includes('easy')?'Easy Run':k.includes('threshold')?'Tempo':k.includes('vo₂')?'Interval':'Other';
- $('notes').value=week+' · '+kind;
- showPage('add');
+function startEdit(id){
+ const r=runs.find(x=>String(x.id)===String(id));if(!r)return;resetForm();$('formTitle').textContent='Edit run';$('editId').value=r.id;
+ const fields={date:r.date,type:r.type,distance:r.distance,duration:r.duration,pace:r.pace,avgHrInput:r.avgHr,maxHr:r.maxHr,cadence:r.cadence,temperature:r.temperature,weather:r.weather,humidity:r.humidity,rpe:r.rpe,notes:r.notes};
+ Object.entries(fields).forEach(([k,v])=>$(k).value=v??'');showPage('add');
 }
-
-function resetForm(){ $('runForm').reset();$('editId').value='';$('formTitle').textContent='Record a run';$('date').value=new Date().toISOString().slice(0,10);}
-$('runForm').addEventListener('submit',e=>{e.preventDefault();let id=$('editId').value||String(Date.now());let item={id,date:$('date').value,type:$('type').value,distance:Number($('distance').value),duration:$('duration').value.trim(),pace:$('pace').value.trim(),avgHr:$('avgHrInput').value,maxHr:$('maxHr').value,cadence:$('cadence').value,temperature:$('temperature').value,weather:$('weather').value,humidity:$('humidity').value,rpe:$('rpe').value,notes:$('notes').value.trim()};let i=runs.findIndex(x=>x.id===id);if(i>=0)runs[i]=item;else runs.push(item);runs.sort((a,b)=>b.date.localeCompare(a.date));save();resetForm();showPage('history');});
-function editRun(id){let r=runs.find(x=>x.id===id);if(!r)return;showPage('add');$('formTitle').textContent='Edit run';$('editId').value=r.id;for(let [k,v] of Object.entries({date:r.date,type:r.type,distance:r.distance,duration:r.duration,pace:r.pace,avgHrInput:r.avgHr,maxHr:r.maxHr,cadence:r.cadence,temperature:r.temperature,weather:r.weather,humidity:r.humidity,rpe:r.rpe,notes:r.notes}))$(k).value=v??''}
-function deleteRun(id){if(confirm('Delete this run record?')){runs=runs.filter(x=>x.id!==id);save();renderHistory()}}
-function render(){let total=runs.reduce((s,r)=>s+(Number(r.distance)||0),0);$('totalRuns').textContent=runs.length;$('totalKm').innerHTML=total.toFixed(1)+' <span class="unit">km</span>';let ps=runs.map(r=>paceSeconds(r.pace)).filter(x=>x!==null);$('avgPace').textContent=ps.length?fmtPace(ps.reduce((a,b)=>a+b,0)/ps.length):'—';let hrs=runs.map(r=>Number(r.avgHr)).filter(x=>x>0);$('avgHr').innerHTML=(hrs.length?Math.round(hrs.reduce((a,b)=>a+b,0)/hrs.length):'—')+' <span class="unit">bpm</span>';$('today').textContent=new Date().toLocaleDateString('en-MY',{day:'numeric',month:'short'});let r=runs[0];$('latest').innerHTML=r?`<strong>${safe(r.date)} · ${safe(r.type)}</strong><div style="font-size:22px;font-weight:800;margin:7px 0">${Number(r.distance).toFixed(2)} km <span class="unit">${safe(r.pace||'—')}/km</span></div><div class="note">Avg HR ${safe(r.avgHr||'—')} bpm · ${safe(r.weather||'Weather not added')} · ${safe(r.temperature||'—')}°C · Humidity ${safe(r.humidity||'—')}%</div>`:'Belum ada rekod. Tambah larian pertama kau.'}
-function renderHistory(){$('runList').innerHTML=runs.length?runs.map(r=>`<div class="runrow"><div style="min-width:0"><strong>${safe(r.date)} · ${safe(r.type)}</strong><small>${Number(r.distance).toFixed(2)} km · ${safe(r.pace||'—')}/km · HR ${safe(r.avgHr||'—')} bpm<br>${safe(r.weather||'Weather —')} · ${safe(r.temperature||'—')}°C · Humidity ${safe(r.humidity||'—')}%</small><div class="actions"><button class="secondary tiny" onclick="editRun('${r.id}')">Edit</button><button class="secondary tiny" onclick="deleteRun('${r.id}')">Delete</button></div></div><span class="pill">${safe(r.duration||'RUN')}</span></div>`).join(''):'<div class="empty">Belum ada larian direkodkan.<br>Tekan Add run untuk mula.</div>'}
-function renderStats(){let d=runs.map(r=>Number(r.distance)||0);$('longest').textContent=d.length?Math.max(...d).toFixed(2)+' km':'—';let p=runs.map(r=>paceSeconds(r.pace)).filter(x=>x!==null);$('bestPace').textContent=p.length?fmtPace(Math.min(...p)):'—';let t=runs.map(r=>Number(r.temperature)).filter(Number.isFinite);$('avgTemp').textContent=t.length?(t.reduce((a,b)=>a+b,0)/t.length).toFixed(1)+'°C':'—';let h=runs.map(r=>Number(r.humidity)).filter(Number.isFinite);$('avgHumidity').textContent=h.length?Math.round(h.reduce((a,b)=>a+b,0)/h.length)+'%':'—';let weeks={};runs.forEach(r=>{let dt=new Date(r.date+'T12:00:00');let day=(dt.getDay()+6)%7;dt.setDate(dt.getDate()-day);let key=dt.toISOString().slice(0,10);weeks[key]=(weeks[key]||0)+(Number(r.distance)||0)});let keys=Object.keys(weeks).sort().slice(-6).reverse();$('weekly').innerHTML=keys.length?keys.map(k=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span>${k}</span><strong>${weeks[k].toFixed(1)} km</strong></div>`).join(''):'Belum ada data.'}
-function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
-function exportData(){let cols=['date','type','distance','duration','pace','avgHr','maxHr','cadence','temperature','weather','humidity','rpe','notes'];let csv=[cols.join(','),...runs.map(r=>cols.map(k=>csvCell(r[k])).join(','))].join('\n');download(new Blob([csv],{type:'text/csv'}),'running-log.csv')}
-function exportBackup(){download(new Blob([JSON.stringify(runs,null,2)],{type:'application/json'}),'running-log-backup.json')}
-function importBackup(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let data=JSON.parse(rd.result);if(!Array.isArray(data))throw 0;if(confirm('Replace current records with this backup?')){runs=data;save();renderHistory();alert('Backup imported.')}}catch(_){alert('File backup tidak sah.')}};rd.readAsText(f);e.target.value=''}
-function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-resetForm();render();
+function exportBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function exportCSV(){
+ const cols=['date','type','distance','duration','pace','avgHr','maxHr','cadence','temperature','weather','humidity','rpe','notes'];
+ const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ exportBlob(new Blob([cols.join(',')+'\n'+runs.map(r=>cols.map(k=>quote(r[k])).join(',')).join('\n')],{type:'text/csv;charset=utf-8'}),'running-log.csv');
+}
+function recordPlan(week,kind){
+ resetForm();$('type').value=kind;$('notes').value=`${week} · ${kind} — Planned session`;showPage('add');
+}
+$('runForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const id=$('editId').value||String(Date.now());
+ const item={id,date:$('date').value,type:$('type').value,distance:Number($('distance').value),duration:$('duration').value.trim(),pace:$('pace').value.trim(),avgHr:$('avgHrInput').value,maxHr:$('maxHr').value,cadence:$('cadence').value,temperature:$('temperature').value,weather:$('weather').value,humidity:$('humidity').value,rpe:$('rpe').value,notes:$('notes').value.trim()};
+ const index=runs.findIndex(r=>String(r.id)===String(id));if(index>=0)runs[index]=item;else runs.push(item);
+ saveRuns();resetForm();showPage('history');
+});
+document.addEventListener('click',event=>{
+ const nav=event.target.closest('nav [data-page]');if(nav){if(nav.dataset.page==='add')resetForm();showPage(nav.dataset.page);return;}
+ const action=event.target.closest('[data-action]')?.dataset.action;
+ if(action==='new-run'){resetForm();showPage('add');return;}
+ if(action==='cancel-form'){resetForm();showPage('home');return;}
+ if(action==='export-csv'){exportCSV();return;}
+ if(action==='export-json'){exportBlob(new Blob([JSON.stringify(runs,null,2)],{type:'application/json'}),'running-log-backup.json');return;}
+ const edit=event.target.closest('[data-edit]');if(edit){startEdit(edit.dataset.edit);return;}
+ const del=event.target.closest('[data-delete]');if(del){if(confirm('Delete this run record?')){runs=runs.filter(r=>String(r.id)!==String(del.dataset.delete));saveRuns();renderHistory();}return;}
+ const rec=event.target.closest('[data-record-plan]');if(rec){recordPlan(rec.dataset.recordPlan,rec.dataset.kind);return;}
+});
+$('importFile').addEventListener('change',event=>{
+ const file=event.target.files?.[0];if(!file)return;const reader=new FileReader();
+ reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!Array.isArray(data))throw new Error('Invalid');if(confirm('Replace current records with this backup?')){runs=data;saveRuns();renderHistory();alert('Backup imported.');}}catch(e){alert('Fail backup tidak sah.');}event.target.value='';};reader.readAsText(file);
+});
+resetForm();renderHome();renderPlan();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Offline setup unavailable',err)));}
 </script>
 </body></html>

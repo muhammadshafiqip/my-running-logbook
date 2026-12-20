@@ -2,6 +2,7 @@
   "name": "My Running Logbook",
   "short_name": "Run Log",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#090d12",
   "theme_color": "#090d12",

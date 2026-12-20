@@ -1,17 +1,20 @@
-MY RUNNING LOGBOOK — DARK MODE
+MY RUNNING LOGBOOK — VERSION 5
 
-Files:
-- index.html: app
-- manifest.json, sw.js, icon.svg: PWA install/offline support
+This version has been rebuilt with event-listener navigation (no inline tab handlers),
+a single training-plan renderer, and all 17 weeks transcribed from the "Jadual HM"
+sheet in HM Training.xlsx.
 
-All run fields are manual. Records are stored locally in the browser on the device.
-Export CSV or JSON backups from History regularly.
+All run fields are entered manually. Existing run records stored under the original
+localStorage key are retained. Records remain local to this browser/device.
 
-To use on iPhone:
-1. Upload these files to a free HTTPS static host (for example GitHub Pages).
-2. Open the published HTTPS address in Safari on iPhone.
-3. Tap Share > Add to Home Screen.
-4. Launch Run Log from the Home Screen.
+To update GitHub Pages:
+1. Extract this ZIP.
+2. Upload/replace index.html, manifest.json, sw.js, icon.svg and README.txt in the
+   repository root.
+3. Commit changes and wait for GitHub Pages deployment.
+4. On iPhone, close the installed app fully and reopen it. If it still shows the old
+   version, remove the Home Screen shortcut, clear Safari website data for the site,
+   open the HTTPS site in Safari, then Add to Home Screen again.
 
-No Apple Developer membership is required. No paid Apple account is required.
-Note: Local browser data is tied to the browser/site storage on that device. Keep backups.
+Keep CSV/JSON backups from History. GitHub Pages serves the app files publicly; do
+not put private run records in the repository.
